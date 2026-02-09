@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My LIFF App</title>
+    <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding-top: 50px; }
+        #profile-img { width: 150px; height: 150px; border-radius: 50%; border: 3px solid #00B900; }
+        .user-info { margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <h1>ยินดีต้อนรับ</h1>
+    
+    <div id="user-info" style="display: none;">
+        <img id="profile-img" src="" alt="Profile Picture">
+        <h2 id="display-name"></h2>
+        <p id="status-msg"></p>
+    </div>
+
+    <p id="loading">กำลังโหลดข้อมูล...</p>
+
+    <script>
+        async function main() {
+            // 1. Initialize LIFF
+            try {
+                await liff.init({ liffId: "2009078240-B0xki6vu" }); // ใส่ LIFF ID ของคุณที่นี่
+                
+                if (liff.isLoggedIn()) {
+                    getUserProfile();
+                } else {
+                    liff.login(); // ถ้ายังไม่ Login ให้เด้งไปหน้า Login
+                }
+            } catch (err) {
+                console.error("LIFF Initialization failed", err);
+            }
+        }
+
+        async function getUserProfile() {
+            try {
+                // 2. ดึงข้อมูล Profile
+                const profile = await liff.getProfile();
+                
+                document.getElementById("profile-img").src = profile.pictureUrl;
+                document.getElementById("display-name").innerText = "สวัสดีคุณ " + profile.displayName;
+                document.getElementById("status-msg").innerText = profile.statusMessage || "";
+                
+                // แสดงผลหน้าจอ
+                document.getElementById("user-info").style.display = "block";
+                document.getElementById("loading").style.display = "none";
+            } catch (err) {
+                console.error("Error getting profile:", err);
+            }
+        }
+
+        main();
+    </script>
+</body>
+</html>
